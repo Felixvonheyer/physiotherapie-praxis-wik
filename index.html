@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Physiotherapie-Praxis Wik</title>
+  <meta name="description" content="Physiotherapie, Krankengymnastik und Massage bei Nicolas von Heyer in Kiel-Wik. Informationen zu Behandlungen, Öffnungszeiten und Terminen.">
+  <meta name="theme-color" content="#c85a1a">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <!-- Kleine Symbole für die ganze Website -->
+  <svg class="symbole" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    <symbol id="telefon" viewBox="0 0 24 24">
+      <path d="M22 16.9v3a2 2 0 0 1-2.18 2A19.96 19.96 0 0 1 2.1 4.18 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.89.7 2.79a2 2 0 0 1-.46 2.11l-1.27 1.27a16.02 16.02 0 0 0 6.04 6.04l1.27-1.27a2 2 0 0 1 2.11-.46c.9.34 1.83.57 2.79.7A2 2 0 0 1 22 16.9Z"/>
+    </symbol>
+    <symbol id="ort" viewBox="0 0 24 24">
+      <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/>
+      <circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="uhr" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>
+    </symbol>
+    <symbol id="fax" viewBox="0 0 24 24">
+      <path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6zM18 12h.01"/>
+    </symbol>
+    <symbol id="pfeil" viewBox="0 0 24 24">
+      <path d="m9 18 6-6-6-6"/>
+    </symbol>
+    <symbol id="personen" viewBox="0 0 24 24">
+      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="extern" viewBox="0 0 24 24">
+      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14 21 3"/>
+    </symbol>
+    <symbol id="menue" viewBox="0 0 24 24">
+      <path d="M4 5h16M4 12h16M4 19h16"/>
+    </symbol>
+    <symbol id="schliessen" viewBox="0 0 24 24">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </symbol>
+  </svg>
+
+  <!-- Kopfzeile und Navigation -->
+  <header class="kopfzeile">
+    <div class="kontaktleiste">
+      <div class="breite">
+        <a href="tel:+494313200648">
+          <svg class="icon" aria-hidden="true"><use href="#telefon"/></svg>
+          (0431) 3 20 06 48
+        </a>
+        <span>
+          <svg class="icon" aria-hidden="true"><use href="#ort"/></svg>
+          Flensburger Str. 22, 24106 Kiel
+        </span>
+      </div>
+    </div>
+
+    <div class="navigation breite">
+      <a class="praxisname" href="#home">
+        <span>Physiotherapie-Praxis Wik</span>
+        <small>Krankengymnastik · Massage · Kiel</small>
+      </a>
+
+      <button class="menue-knopf" type="button" aria-controls="hauptmenue" aria-expanded="false" aria-label="Menü öffnen">
+        <svg class="icon" aria-hidden="true"><use href="#menue"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#schliessen"/></svg>
+      </button>
+
+      <nav id="hauptmenue" aria-label="Hauptnavigation">
+        <a href="#home" aria-current="page">Home</a>
+        <a href="#team">Team</a>
+        <a href="#leistungen">Leistungen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Startseite -->
+    <div class="seite" id="home" data-titel="Home">
+      <section class="slider" aria-label="Behandlungen" aria-roledescription="Karussell">
+        <!-- Reihenfolge der Bilder und der vier Auswahlpunkte -->
+        <div class="bilder">
+          <img src="img/massage.jpg" alt="Medizinische Massage" width="867" height="577"
+               data-thema="Massagen" data-text="Genießen Sie eine unserer wohltuenden, medizinischen Massagen" aria-hidden="true">
+          <img class="aktiv" src="img/wirbelsaeule.jpg" alt="Physiotherapie der Wirbelsäule" width="866" height="577" fetchpriority="high"
+               data-thema="Krankengymnastik" data-text="Professionelle Therapie für Ihren Bewegungsapparat">
+          <img src="img/knie.jpg" alt="Knietherapie" width="848" height="565"
+               data-thema="Physiotherapie" data-text="Professionelle Therapie für Ihren Bewegungsapparat" aria-hidden="true">
+          <img src="img/kiefer.jpg" alt="Behandlung des Kiefergelenks" width="768" height="509"
+               data-thema="Spezialisierungen" data-text="Kiefergelenk, Tinnitus und mehr" aria-hidden="true">
+        </div>
+
+        <div class="slider-text breite">
+          <p>Krankengymnastik</p>
+          <h1>Professionelle Therapie für Ihren Bewegungsapparat</h1>
+          <a class="button" href="#leistungen">
+            Unsere Leistungen
+            <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg>
+          </a>
+        </div>
+
+        <button type="button" class="slider-pfeil zurueck" aria-label="Vorheriges Bild">
+          <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg>
+        </button>
+        <button type="button" class="slider-pfeil weiter" aria-label="Nächstes Bild">
+          <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg>
+        </button>
+        <div class="punkte" role="group" aria-label="Bild auswählen">
+          <button type="button" aria-label="Bild 1, Massagen"></button>
+          <button type="button" aria-label="Bild 2, Krankengymnastik" aria-current="true"></button>
+          <button type="button" aria-label="Bild 3, Physiotherapie"></button>
+          <button type="button" aria-label="Bild 4, Spezialisierungen"></button>
+        </div>
+        <button type="button" class="pause">Bildwechsel anhalten</button>
+      </section>
+
+      <section class="willkommen breite innen">
+        <div>
+          <p class="rubrik">Physiotherapie in Kiel-Wik</p>
+          <h2>Ihre Gesundheit in guten Händen</h2>
+          <p class="fliesstext">Wir bieten Ihnen professionelle Physiotherapie und Krankengymnastik in Kiel-Wik.
+            Unser erfahrenes Team behandelt Sie mit modernsten Methoden.</p>
+          <div class="aktionen">
+            <a class="button" href="tel:+494313200648">
+              <svg class="icon" aria-hidden="true"><use href="#telefon"/></svg>
+              (0431) 3 20 06 48
+            </a>
+            <a class="button rahmen" href="#leistungen">
+              Leistungen ansehen
+              <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Öffnungszeiten hier bearbeiten -->
+        <div class="zeiten karte">
+          <h3>
+            <svg class="icon" aria-hidden="true"><use href="#uhr"/></svg>
+            Öffnungszeiten
+          </h3>
+          <h4>Behandlungszeiten</h4>
+          <dl class="behandlung">
+            <dt>Mo – Do</dt><dd>08:00 – 19:30 Uhr</dd>
+            <dt>Freitag</dt><dd>08:00 – 15:00 Uhr</dd>
+          </dl>
+
+          <h4>Rezeption</h4>
+          <dl class="rezeption">
+            <dt>Montag</dt><dd>09:00 – 12:00 Uhr</dd>
+            <dt>Dienstag</dt><dd>09:00 – 13:00 Uhr</dd>
+            <dt>Mittwoch</dt><dd>09:00 – 12:00 Uhr</dd>
+            <dt>Donnerstag</dt><dd>09:00 – 12:00 Uhr und <span>15:00 – 18:00 Uhr</span></dd>
+            <dt>Freitag</dt><dd>09:00 – 12:00 Uhr</dd>
+          </dl>
+
+          <p class="adresse">
+            <svg class="icon" aria-hidden="true"><use href="#ort"/></svg>
+            Flensburger Str. 22, 24106 Kiel
+          </p>
+        </div>
+      </section>
+
+      <section class="kooperation breite innen">
+        <div class="karte">
+          <div class="symbolkreis">
+            <svg class="icon" aria-hidden="true"><use href="#personen"/></svg>
+          </div>
+          <div class="kooperation-text">
+            <p class="rubrik">Kooperation</p>
+            <h2>Osteopathie-Praxis Wik</h2>
+            <p class="fliesstext">Wir arbeiten eng mit der Osteopathie-Praxis Wik zusammen — für eine ganzheitliche Betreuung unserer Patienten, die Physiotherapie und Osteopathie optimal verbindet.</p>
+          </div>
+          <a class="button" href="https://osteopathiepraxis-wik.de/" target="_blank" rel="noopener noreferrer">
+            Zur Osteopathie-Praxis
+            <svg class="icon" aria-hidden="true"><use href="#extern"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="therapie">
+        <div class="breite">
+          <p class="rubrik">Physiotherapie</p>
+          <h2>Was Physiotherapie leisten kann</h2>
+          <div class="themen">
+            <article class="karte">
+              <h3>Schmerztherapie</h3>
+              <p class="fliesstext">Schmerzen im Rücken, in der Schulter, im Knie oder Nacken entstehen oft durch Fehlhaltungen, Muskeldysbalancen oder degenerative Veränderungen. Physiotherapie behandelt nicht nur das Symptom, sondern sucht die Ursache — und beseitigt sie nachhaltig.</p>
+            </article>
+            <article class="karte">
+              <h3>Rehabilitation nach Operationen</h3>
+              <p class="fliesstext">Nach einem chirurgischen Eingriff ist gezielte Physiotherapie entscheidend für eine vollständige Genesung. Wir unterstützen Sie beim Wiederaufbau von Kraft, Beweglichkeit und Koordination — damit Sie schnell und sicher wieder in Ihren Alltag zurückfinden.</p>
+            </article>
+            <article class="karte">
+              <h3>Prävention &amp; Gesundheitserhalt</h3>
+              <p class="fliesstext">Physiotherapie ist nicht nur für Akutfälle. Regelmäßige Behandlung stärkt Muskeln und Gelenke, verbessert die Körperhaltung und beugt zukünftigen Beschwerden vor. Wer früh handelt, bleibt länger aktiv und beweglich.</p>
+            </article>
+            <article class="karte">
+              <h3>Chronische Erkrankungen</h3>
+              <p class="fliesstext">Bei langanhaltenden Beschwerden wie Arthrose, Osteoporose oder neurologischen Erkrankungen ist kontinuierliche Begleitung wichtig. Wir entwickeln gemeinsam mit Ihnen einen langfristigen Therapieplan, der sich Ihrem Alltag anpasst.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="termin">
+        <div class="breite">
+          <div>
+            <h2>Termin vereinbaren</h2>
+            <p>Rufen Sie uns an — wir freuen uns auf Sie.</p>
+          </div>
+          <a class="button weiss" href="tel:+494313200648">
+            <svg class="icon" aria-hidden="true"><use href="#telefon"/></svg>
+            (0431) 3 20 06 48
+          </a>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. Team -->
+    <div class="seite unterseite breite innen" id="team" data-titel="Team">
+      <p class="rubrik">Ihr Therapeut</p>
+      <h1>Team</h1>
+      <div class="team-raster">
+        <section class="profil">
+          <img src="img/nicolas-von-heyer.png" alt="Nicolas von Heyer, Physiotherapeut" width="529" height="735">
+          <h2>Nicolas von Heyer</h2>
+          <p>Physiotherapeut / Krankengymnast</p>
+        </section>
+
+        <div class="stapel">
+          <section class="karte">
+            <h2>Qualifikationen &amp; Mitgliedschaften</h2>
+            <ul class="liste">
+              <li>Physiotherapeut / Krankengymnast</li>
+              <li>Mitglied im IFK (Bundesverband selbstständiger Physiotherapeuten)</li>
+            </ul>
+          </section>
+          <section class="karte">
+            <h2>Zulassungserweiterungen &amp; Schwerpunkte</h2>
+            <ul class="liste">
+              <li>Bobath-Therapie / PNF bei Erwachsenen</li>
+              <li>Manuelle Lymphdrainage (MLD)</li>
+              <li>Manuelle Therapie (MT)</li>
+            </ul>
+          </section>
+          <section class="karte team-kontakt">
+            <h2>Kontakt</h2>
+            <p>
+              <svg class="icon" aria-hidden="true"><use href="#ort"/></svg>
+              Flensburger Str. 22, 24106 Kiel
+            </p>
+            <a href="tel:+494313200648">
+              <svg class="icon" aria-hidden="true"><use href="#telefon"/></svg>
+              (0431) 3 20 06 48
+            </a>
+          </section>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Leistungen -->
+    <div class="seite unterseite breite innen" id="leistungen" data-titel="Leistungen">
+      <p class="rubrik">Unsere Spezialisierungen</p>
+      <h1>Leistungen</h1>
+      <div class="leistungen-raster">
+        <div class="stapel ueberblick">
+          <section class="karte">
+            <h2>Berufsgruppe</h2>
+            <p>Physiotherapeut / Krankengymnast</p>
+            <p class="mitglied">Mitglied im IFK</p>
+          </section>
+          <section class="karte">
+            <h2>Schwerpunkte</h2>
+            <ul class="liste schwerpunkte">
+              <li>Bobath-Therapie / PNF bei Erwachsenen</li>
+              <li>Manuelle Lymphdrainage (MLD)</li>
+              <li>Manuelle Therapie (MT)</li>
+            </ul>
+          </section>
+          <section class="karte">
+            <h2>Sonderleistungen</h2>
+            <ul class="liste">
+              <li>Ebenerdige Einrichtung</li>
+              <li>Hausbesuche</li>
+              <li>Heimbesuche</li>
+            </ul>
+          </section>
+        </div>
+
+        <div class="stapel angebot">
+          <section>
+            <h2>Zusätzliche Leistungen / Anwendungen</h2>
+            <ul class="angebot-liste">
+              <li>Craniosacrale Therapie</li>
+              <li>Fußreflexzonentherapie (FRZT)</li>
+              <li>Klassische Massagetherapie (KMT)</li>
+              <li>Kopfschmerz- und Migränebehandlung</li>
+              <li>CMD Behandlungen (CRAFTA)</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Praxisausstattung</h2>
+            <ul class="angebot-liste ausstattung">
+              <li>Fango / Naturmoor</li>
+              <li>Heißluftgerät / Heiße Rolle</li>
+              <li>Kältetherapie (Eis)</li>
+            </ul>
+          </section>
+          <section>
+            <h2>Spezialisierungen</h2>
+            <!-- Mit „open“ ist der erste Abschnitt beim Aufrufen bereits geöffnet. -->
+            <details class="karte" open>
+              <summary>
+                Kiefergelenksprobleme – Cranio-Mandibuläre Dysfunktion
+                <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg>
+              </summary>
+              <div class="details-text fliesstext">
+                <p>Schmerzen oder Knacken im Kiefergelenk können viele Ursachen haben: <strong>Stress</strong>, Zähneknirschen, Beschwerden nach zahnärztlicher Behandlung oder Verspannungen in Nacken und Halswirbelsäule.</p>
+                <p>Wir behandeln gezielt die Ursachen — in enger Zusammenarbeit mit Zahnärzten und Ärzten.</p>
+                <p class="crafta">Wir behandeln nach der CRAFTA Methode.</p>
+                <img src="img/kiefer.jpg" alt="Behandlung von Kiefergelenk und Halswirbelsäule" width="768" height="509">
+              </div>
+            </details>
+            <details class="karte">
+              <summary>
+                Tinnitus und Schwindel
+                <svg class="icon" aria-hidden="true"><use href="#pfeil"/></svg>
+              </summary>
+              <div class="details-text fliesstext">
+                <p>Jeder Vierte hat damit schon einmal vorübergehende Bekanntschaft gemacht. Das lästige Geräusch kommt nicht aus der Umwelt, sondern wird durch Durchblutungsstörungen oder Entzündungen, Lärmschäden, Hörsturz oder Menieresche Krankheit verursacht. Auch Probleme an der Halswirbelsäule oder im Kiefer- und Zahnbereich lösen akustische Irritationen und Schwindel aus.</p>
+                <p>In der Krankengymnastik wird auf die Strukturen rund um den Gehörgang eingegangen, Schädelnähte werden auf Blockaden untersucht, muskuläre Spannungen werden behoben und Gefäße sowie Nerven in ihrer Gleit- und Leitfähigkeit verbessert.</p>
+              </div>
+            </details>
+          </section>
+          <div class="galerie">
+            <img src="img/wirbelsaeule.jpg" alt="Wirbelsäulentherapie" width="866" height="577">
+            <img src="img/knie.jpg" alt="Knietherapie" width="848" height="565">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Datenschutz. Text aus der Vorlage vor Veröffentlichung mit dem Hosting abgleichen. -->
+    <div class="seite unterseite recht breite innen" id="datenschutz" data-titel="Datenschutz">
+      <p class="rubrik">Rechtliches</p>
+      <h1>Datenschutz</h1>
+      <div class="stapel">
+        <section class="karte">
+          <h2>1. Datenschutz auf einen Blick</h2>
+          <h3>Allgemeine Hinweise</h3>
+          <p>Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie unsere Website besuchen. Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können.</p>
+          <h3>Datenerfassung auf unserer Website</h3>
+          <p>Die Datenverarbeitung auf dieser Website erfolgt durch den Websitebetreiber. Dessen Kontaktdaten können Sie dem Impressum dieser Website entnehmen.</p>
+        </section>
+
+        <section class="karte">
+          <h2>2. Allgemeine Hinweise und Pflichtinformationen</h2>
+          <h3>Datenschutz</h3>
+          <p>Die Betreiber dieser Seiten nehmen den Schutz Ihrer persönlichen Daten sehr ernst. Wir behandeln Ihre personenbezogenen Daten vertraulich und entsprechend der gesetzlichen Datenschutzvorschriften sowie dieser Datenschutzerklärung.</p>
+          <p>Wir weisen darauf hin, dass die Datenübertragung im Internet (z. B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p>
+        </section>
+
+        <section class="karte">
+          <h2>3. Datenerfassung auf unserer Website</h2>
+          <h3>Cookies</h3>
+          <p>Die Internetseiten verwenden teilweise so genannte Cookies. Cookies richten auf Ihrem Rechner keinen Schaden an und enthalten keine Viren. Cookies dienen dazu, unser Angebot nutzerfreundlicher, effektiver und sicherer zu machen.</p>
+          <h3>Server-Log-Dateien</h3>
+          <p>Der Provider der Seiten erhebt und speichert automatisch Informationen in so genannten Server-Log-Dateien, die Ihr Browser automatisch an uns übermittelt. Dies sind: Browsertyp und Browserversion, verwendetes Betriebssystem, Referrer URL, Hostname des zugreifenden Rechners, Uhrzeit der Serveranfrage, IP-Adresse.</p>
+        </section>
+
+        <section class="karte">
+          <h2>4. Kontakt</h2>
+          <p>Bei Fragen zum Datenschutz wenden Sie sich bitte an:<br><br>
+            <strong>Nicolas von Heyer</strong><br>
+            Flensburger Str. 22, 24106 Kiel<br>
+            Tel.: <a href="tel:+494313200648">(0431) 3 20 06 48</a>
+          </p>
+        </section>
+      </div>
+    </div>
+
+    <!-- 5. Impressum. Angaben aus der Vorlage vor Veröffentlichung prüfen. -->
+    <div class="seite unterseite recht breite innen" id="impressum" data-titel="Impressum">
+      <p class="rubrik">Rechtliches</p>
+      <h1>Impressum</h1>
+      <div class="stapel">
+        <section class="karte">
+          <h2>Angaben gemäß § 5 TMG</h2>
+          <div class="anschrift">
+            <p class="praxis">Physiotherapie Praxis Wik · Krankengymnastik · Massage</p>
+            <p>Nicolas von Heyer</p>
+            <p>Flensburger Str. 22</p>
+            <p>24106 Kiel</p>
+          </div>
+        </section>
+
+        <section class="karte">
+          <h2>Kontakt</h2>
+          <dl>
+            <dt>Telefon</dt><dd><a href="tel:+494313200648">(0431) 3 20 06 48</a></dd>
+            <dt>Fax</dt><dd>(0431) 3 20 06 49</dd>
+          </dl>
+        </section>
+
+        <section class="karte">
+          <h2>Verantwortlich für den Inhalt</h2>
+          <div class="anschrift">
+            <p>Nicolas von Heyer</p>
+            <p>Flensburger Str. 22</p>
+            <p>24106 Kiel</p>
+          </div>
+        </section>
+
+        <section class="karte">
+          <h2>Haftungsausschluss</h2>
+          <p><strong>Haftung für Inhalte:</strong> Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen.</p>
+          <p><strong>Haftung für Links:</strong> Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Fußzeile auf allen Seiten -->
+  <footer>
+    <div class="fusszeile breite">
+      <div>
+        <p class="fuss-name">Physiotherapie-Praxis Wik</p>
+        <p class="fuss-text">Krankengymnastik · Massage<br>
+          Physiotherapeut Nicolas von Heyer<br>
+          in Kiel-Wik
+        </p>
+      </div>
+
+      <div>
+        <p class="fuss-titel">Kontakt</p>
+        <ul class="fuss-kontakt">
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#ort"/></svg>
+            <span>Flensburger Str. 22<br>24106 Kiel</span>
+          </li>
+          <li>
+            <svg class="icon" aria-hidden="true"><use href="#telefon"/></svg>
+            <a href="tel:+494313200648" aria-label="Telefon (0431) 3 20 06 48">(0431) 3 20 06 48</a>
+          </li>
+          <li>
+            <svg class="icon" role="img" aria-label="Fax"><use href="#fax"/></svg>
+            (0431) 3 20 06 49
+          </li>
+        </ul>
+      </div>
+
+      <nav class="fuss-menue" aria-label="Navigation in der Fußzeile">
+        <p class="fuss-titel">Navigation</p>
+        <a href="#home">Home</a>
+        <a href="#team">Team</a>
+        <a href="#leistungen">Leistungen</a>
+        <a href="#datenschutz">Datenschutz</a>
+        <a href="#impressum">Impressum</a>
+      </nav>
+    </div>
+
+    <p class="copyright breite">© 2026 Tom-Felix von Heyer</p>
+  </footer>
+
+  <a class="button anrufen" href="tel:+494313200648" aria-label="Jetzt anrufen">
+    <svg class="icon" aria-hidden="true"><use href="#telefon"/></svg>
+    <span>Anrufen</span>
+  </a>
+</body>
+</html>

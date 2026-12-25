@@ -1,0 +1,650 @@
+/* Beide Schriftarten werden zusammen mit der Website ausgeliefert. */
+@font-face {
+  font-family: "Lora";
+  src: url("fonts/lora.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Nunito";
+  src: url("fonts/nunito.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 200 1000;
+  font-display: swap;
+}
+
+/* Grundfarben und Maße */
+:root {
+  --hintergrund: #f7f4ef;
+  --text: #2c2825;
+  --karte: #faf8f4;
+  --orange: #c85a1a;
+  --orange-hell: #e06b20;
+  --beige: #f5ece4;
+  --text-hell: #7a6a5a;
+  --linie: 1px solid rgb(44 40 37 / 12%);
+  --serif: "Lora", Georgia, serif;
+  --sans: "Nunito", "Avenir Next", Arial, sans-serif;
+  --schatten: 0 1px 3px rgb(0 0 0 / 10%), 0 1px 2px -1px rgb(0 0 0 / 10%);
+  --schatten-mittel: 0 4px 6px -1px rgb(0 0 0 / 10%), 0 2px 4px -2px rgb(0 0 0 / 10%);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, ul, dl, dd { margin: 0; }
+ul { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--hintergrund);
+  color: var(--text);
+  font: 400 1rem/1.5 var(--sans);
+  overflow-wrap: anywhere;
+  -webkit-text-size-adjust: 100%;
+}
+
+main { flex: 1; }
+.seite { scroll-margin-top: 8rem; }
+.seite:focus { outline: none; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 500; }
+h2, h3 { font-size: 1.1rem; line-height: 1.5; }
+strong { color: var(--text); font-weight: 700; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; object-fit: cover; }
+
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+
+a, button, summary {
+  cursor: pointer;
+  transition: color .15s, background-color .15s, opacity .15s;
+}
+
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.button:focus-visible, #hauptmenue a:focus-visible {
+  outline-color: var(--text);
+  box-shadow: 0 0 0 3px white;
+}
+
+.symbole { width: 0; height: 0; position: absolute; }
+.icon {
+  width: var(--groesse, 14px);
+  height: var(--groesse, 14px);
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+/* Wiederverwendbare Layouts */
+.breite { width: 100%; max-width: 64rem; margin-inline: auto; }
+.innen { padding-inline: 2rem; }
+.fliesstext { font-size: .875rem; line-height: 1.625; color: var(--text-hell); }
+.rubrik {
+  font-size: .75rem;
+  line-height: 1rem;
+  letter-spacing: .1em;
+  color: var(--orange);
+  text-transform: uppercase;
+  margin-bottom: .5rem;
+}
+
+.karte {
+  background: var(--karte);
+  border: var(--linie);
+  border-radius: .625rem;
+  padding: 1.5rem;
+}
+
+.button {
+  --groesse: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  width: fit-content;
+  max-width: 100%;
+  padding: .625rem 1.25rem;
+  color: white;
+  background: var(--orange);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  font-weight: 500;
+  border-radius: .25rem;
+}
+
+.button:hover { background: var(--orange-hell); }
+.rahmen { --groesse: 14px; color: var(--text); background: transparent; border: var(--linie); }
+.weiss { --groesse: 14px; background: white; color: var(--orange); }
+.rahmen:hover, .weiss:hover { background: var(--beige); }
+
+/* Feste Navigation mit Kontaktleiste */
+.kopfzeile {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: var(--karte);
+  box-shadow: var(--schatten);
+  border-bottom: var(--linie);
+}
+
+.kontaktleiste {
+  --groesse: 13px;
+  background: var(--orange);
+  color: white;
+  padding: .5rem 1rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.kontaktleiste .breite, .navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.kontaktleiste a, .kontaktleiste span {
+  display: flex;
+  align-items: center;
+  gap: .375rem;
+}
+
+.kontaktleiste a:hover, .fuss-kontakt a:hover { text-decoration: underline; }
+.navigation { padding: 1rem; }
+.praxisname { font-weight: 500; }
+.praxisname:hover { opacity: .8; }
+.praxisname span {
+  color: var(--orange);
+  font: 600 1.1rem/1.5 var(--serif);
+}
+
+.praxisname small {
+  display: block;
+  margin-top: .125rem;
+  font-size: .75rem;
+  line-height: 1rem;
+  letter-spacing: .025em;
+  color: var(--text-hell);
+}
+
+#hauptmenue { display: flex; gap: .25rem; }
+#hauptmenue a {
+  border-radius: .25rem;
+  padding: .375rem .75rem;
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25rem;
+}
+
+#hauptmenue a:hover, .menue-knopf:hover { background: var(--beige); }
+#hauptmenue a[aria-current] { background: var(--orange); color: white; }
+.menue-knopf { display: none; }
+
+/* Bildwechsel auf der Startseite */
+.slider {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 38.75rem;
+  padding-block: 4rem;
+  overflow: hidden;
+  color: white;
+  background: var(--beige);
+  touch-action: pan-y pinch-zoom;
+}
+
+.bilder, .bilder img, .bilder::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bilder { z-index: -1; }
+.bilder img { opacity: 0; transition: opacity 1s cubic-bezier(.4, 0, .2, 1); }
+.bilder img.aktiv { opacity: 1; }
+.bilder::after {
+  content: "";
+  background: linear-gradient(90deg, rgb(44 40 37 / 75%), rgb(44 40 37 / 40%), transparent);
+}
+
+.slider-text { padding-inline: 2rem; pointer-events: none; }
+.slider-text p {
+  color: rgb(255 255 255 / 80%);
+  font-size: .875rem;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  margin-bottom: .75rem;
+}
+
+.slider h1 {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  line-height: 1.25;
+  max-width: 32rem;
+  margin-bottom: 1.5rem;
+}
+
+.slider-text .button { pointer-events: auto; display: flex; }
+.slider-pfeil {
+  --groesse: 20px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  background: rgb(0 0 0 / 30%);
+  padding: .5rem;
+  border-radius: 50%;
+}
+
+.slider-pfeil:hover { background: rgb(0 0 0 / 50%); }
+.zurueck { left: 1rem; }
+.zurueck .icon { transform: rotate(180deg); }
+.weiter { right: 1rem; }
+
+.punkte {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  bottom: .625rem;
+  transform: translateX(-50%);
+}
+
+.punkte button {
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.875rem;
+  border-radius: 1rem;
+}
+
+.punkte button::before {
+  content: "";
+  width: .625rem;
+  height: .625rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 50%);
+  transition: transform .15s, background-color .15s;
+}
+
+.punkte button:hover::before { background: rgb(255 255 255 / 80%); }
+.punkte button[aria-current]::before { background: var(--orange); transform: scale(1.1); }
+.pause {
+  position: absolute;
+  bottom: .8rem;
+  left: 1rem;
+  padding: .3rem .6rem;
+  font-size: .75rem;
+  color: white;
+  background: rgb(0 0 0 / 52%);
+  border-radius: .25rem;
+  opacity: 0;
+}
+
+.pause:focus-visible, .pause:hover, .punkte:hover + .pause { opacity: 1; }
+
+/* Begrüßung und Öffnungszeiten */
+.willkommen {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 3rem;
+  padding-block: 3.5rem;
+}
+
+.willkommen h2 { font-size: 1.6rem; line-height: 1.3; margin-bottom: 1.25rem; }
+.aktionen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.aktionen .button { width: auto; }
+.zeiten { box-shadow: var(--schatten); }
+.zeiten h3, .adresse { display: flex; align-items: center; gap: .5rem; }
+.zeiten h3 { --groesse: 16px; margin-bottom: 1rem; }
+.zeiten .icon, .team-kontakt .icon { color: var(--orange); }
+.zeiten h4 {
+  color: var(--orange);
+  text-transform: uppercase;
+  letter-spacing: .025em;
+  font-size: .75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  margin-bottom: .5rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: .375rem .5rem;
+  color: var(--text-hell);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+dt { font-weight: 500; color: var(--text); }
+.behandlung { padding-bottom: 1.25rem; border-bottom: var(--linie); margin-bottom: 1rem; }
+.rezeption { grid-template-columns: 6.875rem minmax(0, 1fr); margin-bottom: 1rem; }
+.rezeption span { display: inline-block; }
+.adresse {
+  --groesse: 13px;
+  border-top: var(--linie);
+  padding-top: .75rem;
+  font-size: .75rem;
+  line-height: 1rem;
+  color: var(--text-hell);
+}
+
+/* Kooperation */
+.kooperation { padding-block: 3rem; }
+.kooperation .karte {
+  padding: 1.75rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  border-radius: .875rem;
+}
+
+.symbolkreis {
+  --groesse: 22px;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--orange);
+  background: rgb(200 90 26 / 10%);
+}
+
+.symbolkreis .icon { stroke-width: 1.8; }
+.kooperation-text { flex: 1; }
+.kooperation .rubrik { margin-bottom: .25rem; }
+.kooperation h2 { font-size: 1.2rem; margin-bottom: .5rem; }
+.kooperation .button { --groesse: 13px; flex-shrink: 0; }
+
+/* Infokarten und Terminleiste */
+.therapie { background: var(--beige); padding: 4rem 1rem; }
+.therapie h2 { font-size: clamp(1.4rem, 2.5vw, 1.9rem); line-height: 1.3; margin-bottom: 2.5rem; }
+.themen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
+.themen .karte { transition: box-shadow .15s; }
+.themen .karte:hover { box-shadow: var(--schatten-mittel); }
+.themen .karte::before {
+  display: block;
+  content: "";
+  width: 2rem;
+  height: 2px;
+  background: var(--orange);
+  margin-bottom: 1rem;
+}
+
+.themen h3 { font-size: 1rem; margin-bottom: .5rem; }
+.termin { background: var(--orange); color: white; padding: 3rem 1rem; }
+.termin .breite { display: flex; gap: 1.5rem; align-items: center; justify-content: space-between; }
+.termin h2 { font-size: 1.4rem; margin-bottom: .5rem; }
+.termin p { color: rgb(255 255 255 / 80%); font-size: .875rem; line-height: 1.25rem; }
+
+/* Gemeinsame Gestaltung der Unterseiten */
+.unterseite { padding-block: 3rem; }
+.unterseite h1 {
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.3;
+  margin-bottom: 2.5rem;
+}
+
+.stapel {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  color: var(--text-hell);
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.stapel h2, .stapel h3 { color: var(--text); margin-bottom: 1rem; }
+.team-raster, .leistungen-raster {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
+.team-raster .stapel, .angebot { grid-column: span 2; }
+.liste { display: grid; gap: .5rem; }
+.liste li { display: flex; gap: .5rem; align-items: flex-start; }
+.liste li::before { content: "·"; color: var(--orange); margin-top: .125rem; }
+
+/* Team */
+.team-raster { gap: 2.5rem; }
+.profil img {
+  width: 100%;
+  height: 18rem;
+  object-position: center top;
+  border-radius: .625rem;
+  margin-bottom: 1rem;
+  box-shadow: var(--schatten-mittel);
+}
+
+.profil h2 { font-size: 1.2rem; }
+.profil p { color: var(--text-hell); font-size: .875rem; line-height: 1.25rem; margin-top: .125rem; }
+.team-raster .stapel h2 { font-size: 1.05rem; }
+.team-kontakt { background: rgb(200 90 26 / 5%); border-color: rgb(200 90 26 / 20%); }
+.team-kontakt p, .team-kontakt a { display: flex; gap: .625rem; align-items: center; }
+.team-kontakt p { margin-bottom: .625rem; }
+.team-kontakt a { width: fit-content; }
+.team-kontakt a:hover, .recht a:hover { color: var(--orange); }
+
+/* Leistungen */
+.leistungen-raster { gap: 2rem; }
+.ueberblick .karte { padding: 1.25rem; }
+.ueberblick h2 { font-size: 1rem; margin-bottom: .75rem; }
+.mitglied { margin-top: .25rem; color: var(--orange); font-weight: 500; }
+.ueberblick .liste { gap: .25rem; }
+.ueberblick .liste li::before { margin-top: 0; }
+.ueberblick .schwerpunkte { gap: .375rem; }
+.ueberblick .schwerpunkte li::before { margin-top: .25rem; }
+
+.angebot-liste {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .5rem;
+}
+
+.angebot-liste li {
+  display: flex;
+  gap: .5rem;
+  align-items: center;
+  background: var(--karte);
+  color: var(--text);
+  border: var(--linie);
+  border-radius: .25rem;
+  padding: .625rem .75rem;
+}
+
+.angebot-liste li::before {
+  content: "";
+  height: .375rem;
+  width: .375rem;
+  flex-shrink: 0;
+  background: var(--orange);
+  border-radius: 50%;
+}
+
+.ausstattung li::before { background: var(--orange-hell); }
+details.karte { padding: 0; overflow: hidden; }
+details + details { margin-top: .75rem; }
+summary {
+  --groesse: 16px;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  padding: 1rem 1.25rem;
+  font: 500 1rem/1.5 var(--serif);
+  color: var(--text);
+}
+
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: rgb(245 236 228 / 50%); }
+summary:focus-visible { outline-offset: -4px; }
+summary .icon { color: var(--text-hell); transform: rotate(90deg); transition: transform .15s; }
+details[open] summary .icon { transform: rotate(-90deg); }
+.details-text { border-top: var(--linie); padding: 1rem 1.25rem 1.25rem; }
+.details-text p + p { margin-top: .75rem; }
+.crafta { font-weight: 500; color: var(--text); }
+.details-text img { margin-top: 1.25rem; width: 100%; height: 10rem; border-radius: .625rem; }
+.galerie { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+.galerie img { width: 100%; height: 11rem; border-radius: .625rem; }
+
+/* Datenschutz und Impressum */
+.recht { max-width: 48rem; }
+.recht .stapel { gap: 2rem; line-height: 1.625; }
+.recht h3 { font-size: .95rem; line-height: 1.5; margin-bottom: .5rem; }
+.recht p + h3, .recht p + p { margin-top: 1rem; }
+.recht .anschrift p + p { margin-top: .25rem; }
+.recht .praxis { font-weight: 500; color: var(--text); }
+.recht dl { column-gap: 1rem; }
+#impressum .karte > p + p { margin-top: .75rem; }
+
+/* Fußzeile und schwebende Anrufschaltfläche */
+footer { margin-top: 4rem; background: var(--text); color: white; }
+.fusszeile {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 3rem 1rem;
+  gap: 2.5rem;
+  font-size: .875rem;
+  line-height: 1.25rem;
+}
+
+.fuss-name { font: 600 1.05rem/1.5 var(--serif); margin-bottom: .75rem; }
+.fuss-text { opacity: .7; line-height: 1.625; }
+.fuss-titel {
+  font-weight: 600;
+  letter-spacing: .025em;
+  text-transform: uppercase;
+  opacity: .9;
+  margin-bottom: .75rem;
+}
+
+.fuss-kontakt { display: grid; gap: .5rem; opacity: .75; }
+.fuss-kontakt li { display: flex; gap: .5rem; align-items: center; }
+.fuss-kontakt li:first-child { align-items: flex-start; }
+.fuss-kontakt li:first-child .icon { margin-top: .125rem; }
+.fuss-menue a {
+  display: block;
+  width: fit-content;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: .75;
+}
+
+.fuss-menue a + a { margin-top: .375rem; }
+.fuss-menue a:hover { opacity: 1; }
+.copyright {
+  border-top: 1px solid rgb(255 255 255 / 10%);
+  padding: 1rem;
+  opacity: .4;
+  font-size: .75rem;
+  line-height: 1rem;
+}
+
+.anrufen {
+  --groesse: 18px;
+  position: fixed;
+  z-index: 15;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  right: 1.25rem;
+  padding: .75rem 1rem;
+  border-radius: 99rem;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 10%), 0 4px 6px -4px rgb(0 0 0 / 10%);
+}
+
+/* Tablets */
+@media (min-width: 48rem) and (max-width: 68rem) {
+  .slider-text { padding-inline: 4.5rem; }
+  .aktionen .button { padding-inline: .9rem; }
+}
+
+/* Kleine Bildschirme */
+@media (max-width: 47.999rem) {
+  .innen { padding-inline: 1rem; }
+  .kontaktleiste, .slider-pfeil { display: none; }
+  .navigation { flex-wrap: wrap; gap: 0; }
+  .menue-knopf {
+    --groesse: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: .25rem;
+    padding: .5rem;
+  }
+
+  .menue-knopf[aria-expanded="false"] .icon:last-child,
+  .menue-knopf[aria-expanded="true"] .icon:first-child,
+  .menue-knopf[aria-expanded="false"] + nav { display: none; }
+
+  #hauptmenue {
+    flex-direction: column;
+    width: calc(100% + 2rem);
+    margin: 1rem -1rem -1rem;
+    padding: .75rem 1rem;
+    border-top: var(--linie);
+  }
+
+  #hauptmenue a { padding: .625rem 1rem; }
+  .slider { min-height: 32.5rem; }
+  .slider-text { padding-inline: 1.5rem; }
+  .punkte button { width: 1.5rem; }
+  .willkommen, .themen, .team-raster, .leistungen-raster, .fusszeile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .willkommen { gap: 2rem; padding-block: 2rem; }
+  .kooperation { padding-block: 0 2.5rem; }
+  .kooperation .karte { flex-direction: column; align-items: flex-start; }
+  .termin .breite { flex-direction: column; }
+  .team-raster .stapel, .angebot { grid-column: auto; }
+  .profil { text-align: center; }
+  .profil img { width: 12rem; height: 15rem; margin-inline: auto; }
+  .copyright { padding-right: 5rem; }
+}
+
+@media (max-width: 39.999rem) {
+  .aktionen { flex-direction: column; }
+  .angebot-liste { grid-template-columns: minmax(0, 1fr); }
+  .anrufen span { display: none; }
+  .anrufen { padding: .75rem 1rem; }
+  .copyright { text-align: center; padding-inline: 5rem; }
+  .pause { left: .5rem; max-width: calc(50% - 4rem); line-height: 1.15; }
+}
+
+@media (max-width: 25rem) {
+  .zeiten, .kooperation .karte, .recht .karte { padding: 1.1rem; }
+  .rezeption { grid-template-columns: 5.6rem minmax(0, 1fr); }
+  .praxisname span { font-size: 1rem; }
+  .galerie img { height: 8rem; }
+  .copyright { text-align: left; padding-left: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; }
+}
+
+/* Auch ohne JavaScript bleiben die Seiten als Sprungziele lesbar. */
+html:not(.js) :is(.slider-pfeil, .pause, .punkte, .menue-knopf) { display: none; }
+html:not(.js) #hauptmenue { display: flex; }
+@supports selector(main:has(:target)) {
+  html:not(.js) .unterseite:not(:target),
+  html:not(.js) main:has(.unterseite:target) #home { display: none; }
+}
